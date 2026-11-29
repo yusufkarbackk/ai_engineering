@@ -164,3 +164,4 @@ get_total_tokens({"input_tokens": 100})
 
 # Test TypeError: token berupa string
 get_total_tokens({"input_tokens": "100", "output_tokens": 50})
+
