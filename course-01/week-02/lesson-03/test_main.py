@@ -47,10 +47,7 @@ class TestCSV(unittest.TestCase):
             temp_file_path = os.path.join(temp_dir, "test_users.csv")
 
             with open(temp_file_path, "w", encoding="utf-8", newline="") as file:
-                writer = csv.DictWriter(file, fieldnames=self.field_names)
-
-                writer.writeheader()
-                writer.writerows(self.data)
+                write_csv_file(temp_file_path, self.data, self.field_names)
 
             with open(temp_file_path, mode="r", encoding="utf-8", newline="") as f:
 
@@ -75,9 +72,9 @@ class TestCSV(unittest.TestCase):
 
     def test_count_users_by_role(self):
         users = {"data_engineer": 2, "data_analyst": 2, "ml_engineer": 1}
-        
+
         get_users = count_users_by_role(self.data)
-        
+
         self.assertEqual(get_users, users)
 
 

@@ -3,21 +3,19 @@ import csv
 
 def read_csv_file(file_path):
     data = []
-    try:
-        with open(file_path, "r", encoding="utf-8", newline="") as file:
-            reader = csv.DictReader(file)
 
-            for row in reader:
-                row["id"] = int(row["id"])
-                data.append(row)
+    with open(file_path, "r", encoding="utf-8", newline="") as file:
+        reader = csv.DictReader(file)
 
-        return data
-    except FileNotFoundError:
-        raise FileNotFoundError("file tidak ditemukan")
+        for row in reader:
+            row["id"] = int(row["id"])
+            data.append(row)
+
+    return data
 
 
 def write_csv_file(file_path, data, fieldnames):
-    with open(file_path, "w", encoding="uth-8", newline="") as file:
+    with open(file_path, "w", encoding="utf-8", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=fieldnames)
 
         writer.writeheader()
