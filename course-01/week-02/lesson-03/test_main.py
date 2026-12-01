@@ -12,11 +12,11 @@ import csv
 
 class TestCSV(unittest.TestCase):
     data = [
-        {"id": 1, "name": "Alice", "role": "data_engineer"},
-        {"id": 2, "name": "Bob", "role": "data_analyst"},
-        {"id": 3, "name": "Charlie", "role": "ml_engineer"},
-        {"id": 4, "name": "David", "role": "data_engineer"},
-        {"id": 5, "name": "Eve", "role": "data_analyst"},
+        {"id": "1", "name": "Alice", "role": "data_engineer"},
+        {"id": "2", "name": "Bob", "role": "data_analyst"},
+        {"id": "3", "name": "Charlie", "role": "ml_engineer"},
+        {"id": "4", "name": "David", "role": "data_engineer"},
+        {"id": "5", "name": "Eve", "role": "data_analyst"},
     ]
 
     field_names = ["id", "name", "role"]
@@ -46,19 +46,19 @@ class TestCSV(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp_dir:
             temp_file_path = os.path.join(temp_dir, "test_users.csv")
 
-            with open(temp_file_path, "w", encoding="utf-8", newline="") as file:
-                write_csv_file(temp_file_path, self.data, self.field_names)
+            write_csv_file(temp_file_path, self.data, self.field_names)
 
             with open(temp_file_path, mode="r", encoding="utf-8", newline="") as f:
 
                 result = csv.DictReader(f)
 
                 self.assertEqual(result.fieldnames, self.field_names)
+                self.assertEqual(list(result), self.data)
 
     def test_filter_users_by_role(self):
         roles = [
-            {"id": 1, "name": "Alice", "role": "data_engineer"},
-            {"id": 4, "name": "David", "role": "data_engineer"},
+            {"id": "1", "name": "Alice", "role": "data_engineer"},
+            {"id": "4", "name": "David", "role": "data_engineer"},
         ]
 
         get_roles = filter_users_by_role(self.data, "data_engineer")

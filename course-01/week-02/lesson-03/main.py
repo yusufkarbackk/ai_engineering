@@ -8,7 +8,6 @@ def read_csv_file(file_path):
         reader = csv.DictReader(file)
 
         for row in reader:
-            row["id"] = int(row["id"])
             data.append(row)
 
     return data
